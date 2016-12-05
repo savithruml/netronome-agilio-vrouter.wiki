@@ -32,11 +32,11 @@ NOTE: This guide assumes that you have already inserted the Netronome NIC on the
 
          (compute-nodes)# vim /etc/default/grub
 
-                          Replace
+                 Replace
 
-                          GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
-                          with
-                          GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on iommu=pt intremap=on"
+                   GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+                   with
+                   GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on iommu=pt intremap=on"
 
          (compute-nodes)# update-grub
          (compute-nodes)# reboot
@@ -92,10 +92,10 @@ NOTE: This guide assumes that you have already inserted the Netronome NIC on the
 
          (controller-node)# vim /opt/contrail/utils/fabfile/testbeds/testbed.py
          
-                            env.ns_agilio_vrouter = {
-                                compute-1: {'huge_page_alloc': '24G', 'huge_page_size': '1G', 'coremask': '2,4', 'pinning_mode': 'auto:combine'},
-                                compute-2: {'huge_page_alloc': '24G', 'huge_page_size': '1G', 'coremask': '2,4', 'pinning_mode': 'auto:combine'}
-                            }
+                  env.ns_agilio_vrouter = {
+                      compute-1: {'huge_page_alloc': '24G', 'huge_page_size': '1G', 'coremask': '2,4', 'pinning_mode': 'auto:combine'},
+                      compute-2: {'huge_page_alloc': '24G', 'huge_page_size': '1G', 'coremask': '2,4', 'pinning_mode': 'auto:combine'}
+                  }
 
   [Click for example files](https://github.com/savithruml/netronome-agilio-vrouter/tree/master/testbed)
 
@@ -109,4 +109,16 @@ NOTE: This guide assumes that you have already inserted the Netronome NIC on the
   ![Ping control/data interface](https://github.com/savithruml/netronome-agilio-vrouter/blob/master/images/control_data_ping.png)
 
          (controller-node)# fab setup_all
+         (controller-node)# contrail-status
+
+## On Netronome compute node
+
+* Verify if provisioning was successfully
+
+         (compute-nodes)# contrail-status
+         (compute-nodes)# /opt/netronome/libexec/nfp-vrouter-status -r
+
+  ![Agilio-vRouter](https://github.com/savithruml/netronome-agilio-vrouter/blob/master/images/agilio_vrouter.png)
+
+         
          
