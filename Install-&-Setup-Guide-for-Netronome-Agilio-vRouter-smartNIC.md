@@ -1,8 +1,9 @@
+# Contrail-Netronome Architecture
+  ![architecture](https://github.com/savithruml/netronome-agilio-vrouter/blob/master/images/contrail_agilio_architecture.png)
+
 # Netronome SmartNic Install Guide
 
 NOTE: This guide assumes that you have already inserted the Netronome NIC on the server
-
-## Architecture![architecture](https://github.com/savithruml/netronome-agilio-vrouter/blob/master/images/contrail_agilio_architecture.png)
 
 ## On all nodes
 * Install Ubuntu 14.04.4 on all the nodes in the setup
